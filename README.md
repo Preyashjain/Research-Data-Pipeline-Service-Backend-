@@ -1,6 +1,8 @@
 # Research Data Pipeline & Service Backend
 
-A production-ready Flask REST API service for ingesting, processing, and managing research data with built-in GDPR compliance, LLM-powered metadata extraction, and multi-system integration capabilities.
+A Flask REST API for ingesting and managing research records. It checks consent and anonymises personal data before storage, extracts tags with an LLM through LangChain, and forwards records to other systems with retries. PostgreSQL, Docker Compose and a pytest suite are included.
+
+> The privacy helpers implement consent checks and PII anonymisation as GDPR-minded design choices. They are not a legal compliance review.
 
 ## Overview
 
@@ -9,7 +11,7 @@ This backend service provides a complete pipeline for handling research data lif
 - **Data Ingestion API**: Accept and validate research records with GDPR consent checks
 - **Metadata Processing**: LLM-powered extraction of tags and categories using LangChain
 - **Multi-System Integration**: Generic REST API integration with retry logic and exponential backoff
-- **GDPR Compliance**: PII anonymization and consent verification
+- **Privacy helpers**: PII anonymisation and consent verification
 - **PostgreSQL Backend**: Persistent storage with JSONB support for metadata
 - **Containerized Deployment**: Docker & Docker Compose for easy deployment
 
@@ -44,7 +46,8 @@ This backend service provides a complete pipeline for handling research data lif
 ### 1. Clone and Navigate
 
 ```bash
-cd research-data-pipeline
+git clone https://github.com/Preyashjain/Research-Data-Pipeline-Service-Backend-.git
+cd Research-Data-Pipeline-Service-Backend-
 ```
 
 ### 2. Create Environment File
@@ -363,7 +366,7 @@ PORT=5000
 ## Project Structure
 
 ```
-research-data-pipeline/
+Research-Data-Pipeline-Service-Backend-/
 ├── app/
 │   ├── __init__.py              # Flask app factory
 │   ├── routes/
@@ -381,7 +384,7 @@ research-data-pipeline/
 │   │   └── research_record.py   # ResearchRecord ORM model
 │   └── utils/
 │       ├── __init__.py
-│       └── gdpr.py              # GDPR compliance utilities
+│       └── gdpr.py              # Consent and anonymisation helpers
 ├── tests/
 │   ├── conftest.py              # Pytest configuration
 │   ├── test_ingest.py           # Ingestion endpoint tests
@@ -418,7 +421,7 @@ CREATE INDEX idx_created_at ON research_records(created_at);
 CREATE INDEX idx_consent ON research_records(consent);
 ```
 
-## GDPR Compliance
+## Privacy helpers (GDPR-minded)
 
 ### PII Anonymization
 
